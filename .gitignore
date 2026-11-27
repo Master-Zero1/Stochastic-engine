@@ -66,3 +66,29 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# journey aka things i learned while building this project
+Journey.md
+
+# build outputs (Cmake / Ninja)
+build/
+out/
+
+# Simulation data & generated outputs
+results/
+*.csv
+*.bin
+
+# Profiling outputs (perf)
+perf.data*
+
+# Python plotting environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editor & language server caches
+.vscode/
+.cache/
+compile_commands.json
