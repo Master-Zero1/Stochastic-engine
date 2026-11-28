@@ -1,0 +1,58 @@
+---
+Language: Cpp
+BasedOnStyle: Google
+Standard: c++20
+
+# Line length & indentation (Google Style Guide)
+ColumnLimit: 80
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
+ContinuationIndentWidth: 4
+ConstructorInitializerIndentWidth: 4
+AccessModifierOffset: -1
+NamespaceIndentation: None
+IndentCaseLabels: true
+IndentPPDirectives: None
+
+# Braces, pointers, and comments
+BreakBeforeBraces: Attach
+PointerAlignment: Left
+DerivePointerAlignment: false
+FixNamespaceComments: true
+SpacesBeforeTrailingComments: 2
+ReflowComments: true
+
+# Function calls, parameters, and initializers
+AlignAfterOpenBracket: Align
+BinPackArguments: true
+BinPackParameters: true
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Empty
+BreakBeforeBinaryOperators: None
+BreakConstructorInitializers: BeforeColon
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
+Cpp11BracedListStyle: true
+MaxEmptyLinesToKeep: 1
+
+# Google 5-group #include order:
+# 1. Related header (priority 0, automatic)
+# 2. C system headers (<*.h>)
+# 3. C++ standard library headers (<*>)
+# 4. Other libraries / project headers ("...")
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeIsMainRegex: '(_test)?$'
+IncludeCategories:
+  - Regex: '^<.*\.h>'
+    Priority: 1
+    SortPriority: 1
+  - Regex: '^<.*'
+    Priority: 2
+    SortPriority: 2
+  - Regex: '.*'
+    Priority: 3
+    SortPriority: 3
+...
