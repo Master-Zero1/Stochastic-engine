@@ -100,6 +100,7 @@ if(BUILD_TESTING)
   # As you add new test files in later blocks, append them here.
   add_executable(se_tests
     tests/test_smoke.cpp
+    tests/test_core.cpp
   )
 
   # Link 'se_tests' against:
