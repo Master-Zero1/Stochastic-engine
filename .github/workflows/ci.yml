@@ -1,26 +1,39 @@
+# Name of the workflow as it appears in the "Actions" tab on GitHub.
 name: CI
 
+# Triggers: when should GitHub automatically run this workflow?
 on:
+  # Run every time you push commits to the 'main' branch.
   push:
     branches: [main]
+  # Also run whenever a pull request is opened or updated.
   pull_request:
 
+# A workflow is made of one or more jobs that run on fresh virtual machines.
 jobs:
   build-and-test:
+    # Spin up the latest Ubuntu Linux virtual machine provided by GitHub.
     runs-on: ubuntu-latest
 
+    # The sequential list of commands to execute on that machine.
     steps:
+      # Step 1: Clone your repository onto the virtual machine.
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Step 2: Install Ninja (GitHub's Ubuntu image already includes g++ and cmake).
       - name: Install Ninja
         run: sudo apt-get update && sudo apt-get install -y ninja-build
 
+      # Step 3: Configure using your 'debug' preset (ASan + UBSan enabled).
+      # Override SE_WARNINGS_AS_ERRORS=ON so any compiler warning fails CI.
       - name: Configure (Debug + Sanitizers + Werror)
         run: cmake --preset debug -DSE_WARNINGS_AS_ERRORS=ON
 
+      # Step 4: Compile the project and Catch2 test suite.
       - name: Build
         run: cmake --build --preset debug
 
+      # Step 5: Run all Catch2 unit tests under AddressSanitizer and UBSan.
       - name: Test
         run: ctest --preset debug --output-on-failure
